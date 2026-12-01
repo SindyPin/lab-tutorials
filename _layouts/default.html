@@ -29,8 +29,6 @@
     </nav>
 
     <main id="content" class="main-content" role="main">
-      {{ content }}
-
       {% if is_home %}
       <div class="cards">
         {% for t in site.data.tutorials %}
@@ -43,6 +41,10 @@
         {% endfor %}
       </div>
       {% endif %}
+
+      {{ content }}
+
+
 
       <footer class="site-footer">
         <span class="site-footer-owner"><a href="{{ site.github.repository_url }}">{{ site.title }}</a> is maintained on GitHub. Found a problem? <a href="{{ site.github.repository_url }}/issues">Open an issue</a>.</span>
