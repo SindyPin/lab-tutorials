@@ -6,7 +6,7 @@ Website: https://sindypin.github.io/lab-tutorials/ (each tutorial has its own ta
 
 | Tutorial | What you will be able to do | Time |
 | --- | --- | --- |
-| [Claude setup guide for researchers](claude-setup/) | Install the Claude apps, connectors and plugins, and run each common research job once (Overleaf papers, GitHub, BioRender figures, grants, literature review) | About 45 minutes |
+| [Claude setup guide for researchers](claude-setup/) | Install the Claude apps, connectors, plugins and skills (general research and bioinformatics lists), and run each common research job once (Overleaf papers, GitHub, BioRender figures, grants, literature review) | About 1 hour |
 | [Gadi tutorial: running a project on the NCI supercomputer](gadi/) | Log in to Gadi, build a software container, write and submit job scripts, and read the usage report. Comes with a full set of example [scripts](gadi/scripts/) | About 2 hours |
 
 ## Getting the scripts

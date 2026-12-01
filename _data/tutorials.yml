@@ -3,8 +3,8 @@
 # create a folder with the same name that holds a README.md.
 - title: Claude setup
   folder: claude-setup
-  summary: Install the Claude apps, connectors and plugins, then run each common research job once.
-  time: About 45 minutes
+  summary: Install the Claude apps, connectors, plugins and skills for general research and for bioinformatics, then run each common research job once.
+  time: About 1 hour
 - title: Gadi supercomputer
   folder: gadi
   summary: Log in to NCI Gadi, build a software container, write and submit job scripts, and read the usage report. Comes with example scripts.

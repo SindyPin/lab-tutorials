@@ -4,7 +4,7 @@ Last updated December 2026. Tick each box as you go: on the tutorials website yo
 
 ## Before you start
 
-This guide sets up Claude for research work on a new computer: the apps, the connectors and plugins, and a practice run of each common job. Everything is saved to your Claude account, not to the computer, so the setup follows you to any device. Allow about 45 minutes and tick each box as you go.
+This guide sets up Claude for research work on a new computer: the apps, the connectors, plugins and skills, and a practice run of each common job. Everything is saved to your Claude account, not to the computer, so the setup follows you to any device. Allow about one hour and tick each box as you go.
 
 - [ ] **Confirm you have a paid Claude plan**
 
@@ -65,24 +65,54 @@ Steps:
 
   Select a function, ask "Add input checks to this function and explain each change", and accept or reject the changes in the comparison view.
 
-Connectors and plugins added in Steps 2 and 3 carry over, since they are saved to your account.
+Connectors, plugins and skills added in Steps 2 to 4 carry over, since they are saved to your account.
+
+## Connectors, skills and plugins: the difference
+
+Steps 2 to 4 add three kinds of things to your account. Knowing which is which makes the rest of this guide easier to follow.
+
+| | What it is | Example |
+| --- | --- | --- |
+| **Connector** | The access layer: it lets Claude reach an outside tool or database. | PubMed, Google Drive, Gmail |
+| **Skill** | A saved set of instructions for how to do one kind of task, which you can write yourself in Markdown without coding. | "Write manuscripts in my journal register" |
+| **Plugin** | One install that gets you a ready set of skills, connectors and sub agents for a role. | Bio Research |
+
+In short, a connector gives Claude access, a skill tells it how to do the task, and a plugin packages both. All three live under "Customize" in the left sidebar. Depending on your app version they appear as separate tabs or together on one Plugins page.
+
+Each step below has two lists: one for any research field, and one for research in bioinformatics. Skill and plugin names are written exactly as they appear in Claude, so some contain hyphens.
 
 ## Step 2: Switch on the connectors
 
-Connectors let Claude reach your apps and databases. In the desktop app or claude.ai, click "Customize" in the left sidebar, open Connectors, find each one below and connect it ([connectors guide](https://claude.com/docs/connectors)). Connect only the ones you use.
+Connectors let Claude reach your apps and databases. In the desktop app or claude.ai, click "Customize" in the left sidebar, open Connectors, find each one below and connect it ([connectors guide](https://claude.com/docs/connectors)). Connect only the ones you use. Each person signs in with their own account.
 
-- [ ] **BioRender**, for workflow and methods figures. Needs a BioRender account.
-- [ ] **PubMed**, for literature search. No sign in.
-- [ ] **bioRxiv**, for bioRxiv and medRxiv preprints. No sign in.
-- [ ] **Clinical Trials**, for ClinicalTrials.gov records. No sign in.
-- [ ] **Synapse.org**, for search of Synapse datasets. Needs a Synapse account.
-- [ ] **Google Drive, Docs, Sheets, Slides**, to read and edit your Google files. Needs a Google account.
-- [ ] **Gmail and Google Calendar**, to draft emails and check or book meetings. Needs a Google account.
-- [ ] **Hugging Face**, for models and datasets. Needs a Hugging Face account.
-- [ ] **Adobe for creativity**, for PDF tools and image edits. Needs an Adobe account.
-- [ ] **Claude in Chrome**, so the desktop app can drive your Chrome. Toggle it on under Connectors after Step 1.
+### For any research field
 
-If your institution uses Microsoft 365 for email and files, search the connector directory for the Microsoft connectors and use those in place of the Google ones.
+- [ ] **OpenAlex.** More than 250 million papers with citations, authors, institutions and funders. Use it to map a literature, get citation counts and track record figures for grants and a CV, and check a reference list.
+- [ ] **Google Drive, Docs, Sheets, Slides.** Find, read and edit your Google files. Needs a Google account.
+- [ ] **Gmail and Google Calendar.** Search the inbox, draft emails, check and book meetings. Needs a Google account.
+- [ ] **Claude in Chrome.** Lets the desktop app work inside websites in your Chrome, such as Overleaf, a learning management system or a grant portal. Toggle it on after Step 1.
+- [ ] **Optional: Hugging Face.** Models, datasets and paper pages, for machine learning work. Needs a Hugging Face account.
+- [ ] **Optional: Canva.** Posters, flyers and graphics. Needs a Canva account.
+- [ ] **Optional: Adobe for creativity.** PDF conversion and compression, posters, image edits. Needs an Adobe account.
+- [ ] **Optional: Consensus or Wiley Scholar Gateway.** Search of scientific papers with full text. Each needs its own sign in.
+
+If your institution uses Microsoft 365 for email and files, search the connector directory for the Microsoft 365 connector and use it in place of the Google ones. Your IT team may need to approve it.
+
+No connector was found for Overleaf, Zotero, GitHub or Canvas when this guide was written. Overleaf and Canvas work through Claude in Chrome, and GitHub works through Claude Code.
+
+### For research in bioinformatics
+
+| Connector | What it gives Claude | Typical use | Sign in |
+| --- | --- | --- | --- |
+| PubMed | Biomedical literature search, article details, and full text where it is open | Literature review, checking citations | None |
+| bioRxiv | bioRxiv and medRxiv preprints by date, subject category or funder. It has no keyword search | Following new preprints in a field | None |
+| Open Targets | Evidence linking targets to diseases, with target ranking | Gene and target prioritisation, drug repurposing | None |
+| ChEMBL | Compounds, approved drugs, mechanisms of action, bioactivity values and ADMET properties | Drug repurposing, compound lookups | None |
+| Clinical Trials | ClinicalTrials.gov records by condition, intervention, sponsor and endpoint | Treatment landscape for a disease, grant background sections | None |
+| BioRender | The BioRender icon library and your files, plus figure generation | Workflow and methods figures for papers, grants and slides | BioRender account |
+| Synapse.org | Search and metadata for scientific datasets hosted on Synapse | Finding public datasets | Synapse account |
+
+- [ ] Connect the bioinformatics connectors you need from the table above.
 
 Check: start a new chat and ask "Search PubMed for reviews on single cell RNA sequencing from 2026". A list of papers means the connectors work.
 
@@ -90,17 +120,95 @@ Check: start a new chat and ask "Search PubMed for reviews on single cell RNA se
 
 Plugins bundle skills and connectors in one install. Go to Customize, open the Plugins tab, click "Browse plugins", select a plugin and click Add ([plugin steps](https://support.claude.com/en/articles/13837440)). A plugin added there is saved to your account, so it also appears in Claude Code.
 
-- [ ] **Add bio-research.** Literature search, genomics and single cell skills, nf-core pipelines.
-- [ ] **Add pdf-viewer.** Open, annotate, fill and sign PDFs, useful for reviews and forms.
-- [ ] **Add productivity.** Task list and working memory linked to calendar and email.
-- [ ] **Optional, add adobe-for-creativity.** PDF conversion, image and figure edits.
-- [ ] **Optional, add desktop-commander.** Terminal and file work on your computer beyond the added folder.
+### For any research field
 
-The built in skills for Word, Excel, PowerPoint, PDF and deep research come with the app and need no install.
+| Plugin | What is inside | What it is for |
+| --- | --- | --- |
+| Research Desk | 7 skills and a reference lookup tool | Checking references, reviewing a draft like a referee, drafting related work, notes on papers, comparing papers, weighing decisions |
+| Research Integrity | 1 skill, instructions only | Keeps every claim in a draft tied to its evidence and labels how each claim is known |
+| PDF Viewer | 5 skills | Open a PDF in a live viewer, annotate it, fill form fields, place a signature |
+| Productivity (optional) | 4 skills | A task list kept in a TASKS.md file and a working memory folder |
+| Desktop Commander (optional) | 6 skills and local tools | A terminal on your computer that stays open between turns, long running processes, SSH to a remote server. Claude Code covers most of the same ground |
+| Adobe for creativity (optional) | 15 skills on top of the Adobe connector | PDF to Word, Excel or PowerPoint, PDF review with highlights, templates, photo and video edits |
 
-Check: in a new chat type / and the plugin commands, for example the bio-research start command, should appear in the list.
+- [ ] **Add Research Desk and Research Integrity.** Both are built by community authors, not by Anthropic, so read their description in the directory before adding.
+- [ ] **Add PDF Viewer.**
+- [ ] **Decide on the optional plugins** and add only those you will use.
 
-## Step 4: Preferences, memory and projects
+Add only what fits your work. Every plugin loads its skill list into each chat, so plugins written for other fields slow Claude down and add nothing.
+
+### For research in bioinformatics
+
+- [ ] **Add Bio Research.** It is the core plugin for life science work: 6 skills plus the research connectors from Step 2 (PubMed, bioRxiv, Clinical Trials, ChEMBL, Open Targets, Synapse, BioRender and others).
+
+Check: in a new chat type / and the plugin commands, for example the Bio Research start command, should appear in the list.
+
+## Step 4: Know your skills and write your own
+
+Skills load only when a task needs them. Some come with the app, some arrive inside the plugins from Step 3, and the most useful ones are those you write for your own rules.
+
+### Skills for any research field
+
+These come with Claude and need no install.
+
+| Skill | What it does | Typical use |
+| --- | --- | --- |
+| docx | Create and edit Word files | Grants, applications, reports |
+| pdf | Read, merge, split, fill and create PDF files | Papers, forms |
+| pptx | Create and edit PowerPoint decks | Talks and teaching slides |
+| xlsx | Create and edit Excel and CSV files | Trackers, data tables |
+| docs | Create Claude docs that can be shared, commented on and exported | Plans, guides, drafts to share |
+| google-workspace | Create or change Google Docs, Sheets and Slides in your Drive | Shared Google files |
+| deep-research | Research a topic across many sources and write a report | Literature and background research |
+| dataviz | Design rules for any chart, plot or dashboard | Figures for papers and slides |
+| frontend-design | Visual design guidance for web pages | Lab website, project pages |
+| chrome-browser | Working rules for Claude in Chrome | Overleaf, web forms |
+| skill-creator | Write, test and improve your own skills | Building the custom skills below |
+
+These arrive with the plugins from Step 3.
+
+| Plugin | Skill | What it does |
+| --- | --- | --- |
+| Research Desk | citation-check | Checks that each reference exists and supports the sentence it is attached to |
+| Research Desk | paper-critique | Reviews a draft as a referee would, with weaknesses ranked by severity and a fix for each |
+| Research Desk | related-work | Drafts a related work section from sources you supply, with every sentence tied to a source |
+| Research Desk | research-litnote | A structured note on one paper: takeaway, method, evidence, limits |
+| Research Desk | paper-compare | Compares two to five papers side by side |
+| Research Desk | decision-matrix | Compares named options with weighted criteria |
+| Research Desk | llm-council | Several independent opinions on a hard question, then a judged summary |
+| Research Integrity | research-integrity | Keeps each claim within its evidence and labels how the claim is known |
+| PDF Viewer | open, view-pdf, annotate, fill-form, sign | Open a PDF in the viewer, mark it up, fill form fields, place a signature |
+
+### Skills for research in bioinformatics
+
+These arrive with the Bio Research plugin.
+
+| Skill | What it does |
+| --- | --- |
+| start | Checks which research connectors are active and lists the tools |
+| scientific-problem-selection | Helps pitch, test and choose research problems, and gives advice when a project is stuck |
+| nextflow-development | Runs community Nextflow pipelines (RNA seq, variant calling, ATAC seq) on sequencing data, including public GEO and SRA datasets |
+| single-cell-rna-qc | Quality control of single cell RNA data |
+| scvi-tools | Deep learning methods for single cell data, including batch correction and data integration |
+| instrument-data-to-allotrope | Converts lab instrument files to a standard format |
+
+### Write your own skills
+
+A custom skill holds the rules you would otherwise repeat in every chat. It loads only for the matching task, which works better than one long list of preferences.
+
+- [ ] **Pick one rule set you repeat often.** Good first skills for a researcher:
+
+  | Skill idea | What it would hold |
+  | --- | --- |
+  | Manuscript register | The style of a published paper of yours: sentence patterns, connectives, how results are hedged, words to avoid |
+  | Grant and application writing | Direct academic prose for grants, CV and cover letters, plus the section structure each funder expects |
+  | Overleaf workflow | The steps for editing a paper in the Overleaf editor through the browser, and what to check after each edit |
+  | Slide deck template | Fonts, sizes, colours and layout rules of your talk or teaching template |
+  | Feedback comments | Tone and structure for comments on student work |
+- [ ] **Ask Claude to draft it.** In a chat, say "Create a skill for my manuscript style" and paste two or three paragraphs you wrote, plus your rules. Claude uses skill-creator and shows the skill for you to review and save.
+- [ ] **Test it on a real task** and ask Claude to improve the skill when the output misses a rule.
+
+## Step 5: Preferences, memory and projects
 
 This step makes Claude write the way you want without being told each time.
 
@@ -119,6 +227,37 @@ This step makes Claude write the way you want without being told each time.
 - [ ] **Connect GitHub**
 
   Connect your own GitHub account and pick which repositories Claude can touch. The steps are under "Code and supplements on GitHub" below.
+
+## What supports each task
+
+Use this table to find the right connector, plugin or skill once everything is installed.
+
+### For any research field
+
+| Task | What to use |
+| --- | --- |
+| Literature search and review | OpenAlex connector, Research in the chat box, deep-research, Research Desk skills research-litnote, paper-compare and related-work |
+| Research ideas and planning | Research Desk skills decision-matrix and llm-council |
+| Papers and thesis prose, Overleaf through the browser | Claude in Chrome, Research Desk skills paper-critique and citation-check, Research Integrity, your own manuscript skill |
+| Grants, applications, CV and cover letters | Skills docx, pdf and docs, PDF Viewer fill-form for application forms, OpenAlex for publication and citation figures, your own grant writing skill |
+| Software, GitHub and websites | Claude Code, which works with git directly, and frontend-design for web pages |
+| Figures and posters | dataviz for plots, Canva or Adobe for posters |
+| Slides and course content | Skill pptx, Google Slides connector, Claude in Chrome for work inside a learning management system |
+| Spreadsheets, marks and trackers | Skill xlsx, Google Sheets connector |
+| Email, calendar and files | Gmail, Google Calendar, Google Drive and Google Docs connectors, or Microsoft 365 |
+| PDF forms and paper markup | Skill pdf, PDF Viewer |
+| Web forms and online purchases | Claude in Chrome. Claude confirms the item and total with you before any purchase |
+
+### For research in bioinformatics
+
+| Task | What to use |
+| --- | --- |
+| Biomedical literature | PubMed and bioRxiv connectors, on top of the general list above |
+| Choosing a research problem | Bio Research skill scientific-problem-selection, Open Targets for target evidence |
+| Gene and target discovery, drug repurposing | Open Targets, ChEMBL, Clinical Trials and PubMed connectors |
+| Data analysis and pipelines | Claude Science, Bio Research skills nextflow-development, single-cell-rna-qc and scvi-tools, Hugging Face connector for models |
+| Public datasets | Synapse.org connector, and nextflow-development for GEO and SRA data |
+| Scientific figures | BioRender connector for workflow figures, dataviz for plots |
 
 ## How to do each job
 
