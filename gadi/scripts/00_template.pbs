@@ -1,0 +1,30 @@
+#!/bin/bash
+# Template job script for Gadi. Copy it, rename it, change the lines marked CHANGE.
+
+#PBS -P ab12                         # CHANGE: project code that pays for the job
+#PBS -q normal                       # CHANGE: normal for small jobs, hugemem when memory is large
+#PBS -l ncpus=1                      # CHANGE: number of CPUs
+#PBS -l mem=4GB                      # CHANGE: memory
+#PBS -l jobfs=10GB                   # CHANGE: temporary disk on the compute node
+#PBS -l walltime=01:00:00            # CHANGE: maximum run time, hh:mm:ss
+#PBS -l wd                           # start in the folder where qsub was run
+#PBS -M your.email@example.edu   # CHANGE: email for alerts
+#PBS -m abe                          # email when the job aborts, begins, ends
+
+# All #PBS lines must stay above the first command. PBS stops reading them after that.
+
+cd "$PBS_O_WORKDIR"
+
+###############################################################################
+# Work to be done
+###############################################################################
+
+# Option A: run an R script inside a Singularity container (what the Mt Robin jobs do).
+# The submit folder is mounted inside the container as /data, so the R script reads /data/<file>.
+module load singularity
+singularity exec --bind "$PBS_O_WORKDIR":/data /scratch/ab12/abc123/Mt_Robin/main_function.sif Rscript /data/my_script.R
+
+# Option B: run plain shell commands (what the prepare_data jobs do).
+# awk 'NR>1 {print $1}' input.txt > output.txt
+
+exit 0

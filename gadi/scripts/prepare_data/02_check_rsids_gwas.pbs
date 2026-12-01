@@ -1,0 +1,65 @@
+#!/bin/bash
+# Find GWAS rsIDs that are missing from the Ensembl 110 VCF files
+# Source: 1_Mt_Robin.ipynb, cell 58. Header tidied (see README, "What changed").
+
+# Project code that pays for the job:
+#PBS -P ab12
+# Queue:
+#PBS -q normal
+# Resources:
+#PBS -l ncpus=1
+#PBS -l mem=100GB
+#PBS -l jobfs=10GB
+#PBS -l walltime=10:00:00
+# Start the job in the folder where qsub was run:
+#PBS -l wd
+# Email when the job aborts (a), begins (b), ends (e):
+#PBS -M your.email@example.edu
+#PBS -m abe
+
+cd "$PBS_O_WORKDIR"
+
+###############################################################################
+# Work to be done
+###############################################################################
+
+# Temporary file for the rsIDs from the GWAS dataset
+TEMP_GWAS_RSID="/scratch/ab12/abc123/GWAS/gwas_rsid.tmp"
+
+# Results file prefix
+RESULT_PREFIX="/scratch/ab12/abc123/GWAS/missing_rsids"
+
+# Loop through the GWAS datasets
+for GWAS_FILE in long_covid_gwas_1_subset.txt long_covid_gwas_2_subset.txt long_covid_gwas_3_subset.txt long_covid_gwas_4_subset.txt
+do
+    # Extract the rsIDs from the current GWAS dataset
+    awk 'NR>1 {print $1}' $GWAS_FILE > $TEMP_GWAS_RSID
+
+    # Generate a distinct result file name based on the current GWAS dataset
+    RESULT_FILE="missing_rsids_$(basename $GWAS_FILE .txt).result"
+
+    # Empty the results file (initialize)
+    > $RESULT_FILE
+
+    # Loop through the VCF files
+    for i in {1..22} X Y
+    do
+        # Path to the VCF file
+        VCF_FILE="/scratch/ab12/abc123/eQTL/chrID_to_rsID_eQTL/version_110/homo_sapiens-chr${i}.vcf.gz"
+
+        # Use zcat to handle gzipped files and awk to extract the 3rd column (ID)
+        # Then use grep to find which rsIDs from the GWAS dataset are present in the VCF file
+        # And use grep again to remove them from the TEMP_GWAS_RSID file
+        zcat $VCF_FILE | awk '!/^#/ {print $3}' | grep -f - $TEMP_GWAS_RSID | grep -v -f - $TEMP_GWAS_RSID > ${TEMP_GWAS_RSID}.temp && mv ${TEMP_GWAS_RSID}.temp $TEMP_GWAS_RSID
+    done
+
+    # Save the remaining rsIDs to the result file
+    cat $TEMP_GWAS_RSID >> $RESULT_FILE
+
+    echo "Missing rsIDs for $GWAS_FILE saved in $RESULT_FILE"
+done
+
+# Remove temporary file
+rm $TEMP_GWAS_RSID
+
+exit 0

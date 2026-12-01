@@ -1,0 +1,38 @@
+#!/bin/bash
+# Mt Robin stage 3: run the main Mt Robin model
+# Source: 1_Mt_Robin.ipynb, cell 99. Header tidied (see README, "What changed").
+
+# Project code that pays for the job:
+#PBS -P ab12
+# Queue:
+#PBS -q hugemem
+# Resources:
+#PBS -l ncpus=36
+#PBS -l mem=300GB
+#PBS -l jobfs=200GB
+#PBS -l walltime=10:00:00
+# Start the job in the folder where qsub was run:
+#PBS -l wd
+# Email when the job aborts (a), begins (b), ends (e):
+#PBS -M your.email@example.edu
+#PBS -m abe
+
+cd "$PBS_O_WORKDIR"
+
+###############################################################################
+# Work to be done
+###############################################################################
+
+# Load the required modules:
+module load R/4.2.2
+module load gcc/12.2.0
+module load intel-mkl/2021.2.0
+module load singularity
+
+# Run the R script using the Singularity container:
+singularity exec --bind $PBS_O_WORKDIR:/data /scratch/ab12/abc123/Mt_Robin/main_function.sif Rscript /data/main_function_fs_1.R
+
+# Run the R script without any container:
+#R --vanilla < parallelism_test.R > output_test
+
+exit 0

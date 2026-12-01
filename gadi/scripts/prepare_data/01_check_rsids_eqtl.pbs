@@ -1,0 +1,51 @@
+#!/bin/bash
+# Find eQTL rsIDs that are missing from the Ensembl 110 VCF files
+# Source: 1_Mt_Robin.ipynb, cell 54. Header tidied (see README, "What changed").
+
+# Project code that pays for the job:
+#PBS -P ab12
+# Queue:
+#PBS -q normal
+# Resources:
+#PBS -l ncpus=1
+#PBS -l mem=100GB
+#PBS -l jobfs=10GB
+#PBS -l walltime=10:00:00
+# Start the job in the folder where qsub was run:
+#PBS -l wd
+# Email when the job aborts (a), begins (b), ends (e):
+#PBS -M your.email@example.edu
+#PBS -m abe
+
+cd "$PBS_O_WORKDIR"
+
+###############################################################################
+# Work to be done
+###############################################################################
+
+# Specify paths
+EQTL_FILE="/scratch/ab12/abc123/eQTL/chrID_to_rsID_eQTL/eqtl_all_tissues.txt"
+TEMP_EQTL_RSID="/scratch/ab12/abc123/eQTL/chrID_to_rsID_eQTL/eqtl_rsid.tmp"
+TEMP_VCF_RSID="/scratch/ab12/abc123/eQTL/chrID_to_rsID_eQTL/vcf_rsid.tmp"
+RESULT_FILE="/scratch/ab12/abc123/eQTL/chrID_to_rsID_eQTL/missing_rsids.txt"
+
+# Extract rsIDs from EQTL dataset
+awk 'NR>1 {print $3}' $EQTL_FILE > $TEMP_EQTL_RSID
+
+# Extract rsIDs from all VCF files, concatenate, sort, and deduplicate
+> $TEMP_VCF_RSID # Initialize the temp VCF rsID file
+for i in {1..22} X Y; do
+    zcat "/scratch/ab12/abc123/eQTL/chrID_to_rsID_eQTL/version_110/homo_sapiens-chr${i}.vcf.gz" | awk '!/^#/ {print $3}' >> $TEMP_VCF_RSID
+done
+sort $TEMP_VCF_RSID | uniq > ${TEMP_VCF_RSID}.sorted
+mv ${TEMP_VCF_RSID}.sorted $TEMP_VCF_RSID
+
+# Find rsIDs from EQTL dataset not in VCF files and save to RESULT_FILE
+grep -v -f $TEMP_VCF_RSID $TEMP_EQTL_RSID > $RESULT_FILE
+
+# Cleanup
+rm $TEMP_EQTL_RSID $TEMP_VCF_RSID
+
+echo "Missing rsIDs saved in $RESULT_FILE"
+
+exit 0
