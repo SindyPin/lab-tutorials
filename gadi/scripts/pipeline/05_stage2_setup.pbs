@@ -1,6 +1,5 @@
 #!/bin/bash
-# Mt Robin stage 2: build the Mt Robin input per gene
-# Source: 1_Mt_Robin.ipynb, cell 95. Header tidied (see README, "What changed").
+# Stage 2: build the model input per gene
 
 # Project code that pays for the job:
 #PBS -P ab12
@@ -30,6 +29,6 @@ module load intel-mkl/2021.2.0
 module load singularity
 
 # Run the R script using the Singularity container:
-singularity exec --bind $PBS_O_WORKDIR:/data /scratch/ab12/abc123/Mt_Robin/select_setup.sif Rscript /data/setup_function_fs_1.R
+singularity exec --bind $PBS_O_WORKDIR:/data /scratch/ab12/abc123/analysis/stage12_env.sif Rscript /data/stage2_setup.R
 
 exit 0

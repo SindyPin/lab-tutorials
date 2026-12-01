@@ -1,9 +1,9 @@
 ########################################################################
 # GADI:
 
-# Obtain p-value from MR-MtRobin results:
-# Uses a resampling procedure to estimate the p_value for a MR-MtRobin object:
-# param MR_MtRobin_res a list object returned by \code{MR_MtRobin}.
+# Obtain p-value from the model results:
+# Uses a resampling procedure to estimate the p_value for a the model object:
+# param model_res a list object returned by \code{fit_model}.
 # param nsamp integer of the number of samples to use in estimating \eqn{P}-value using a null distribution.
 # param use_nonconverge logical of whether to use samples resulting in non-convergence of random slope
 # return A list of two elements:
@@ -11,8 +11,8 @@
 # \code{nsamp_used} \tab integer of the number of samples used in estimating the \eqn{P}-value.
 # \code{nsamp_used} is returned because not all \code{nsamp} may be used +
 # If \code{use_nonconverge=FALSE} (samples will be dropped if the model does not converge or results in a singular fit of the random slope).
-# myRes <- MR_MtRobin(snpID,gwas_betas,gwas_se,eqtl_betas,eqtl_se,eqtl_pvals,LD)
-# MR_MtRobin_resample(MR_MtRobin_res=myRes, nsamp=1e4, use_nonconverge=FALSE)
+# myRes <- fit_model(snpID,gwas_betas,gwas_se,eqtl_betas,eqtl_se,eqtl_pvals,LD)
+# resample_pvalues(model_res=myRes, nsamp=1e4, use_nonconverge=FALSE)
 
 # Load packages:
 library(lme4)
@@ -21,37 +21,37 @@ library(data.table)
 library(parallel)
 
 # Load main results:
-results_1 <- readRDS("/scratch/ab12/abc123/p_values/long_covid_main_fs_1.rds")
+results_main <- readRDS("/scratch/ab12/abc123/stage4/stage3_results.rds")
 # Filter out errors:
-results_1 <- results_1[!sapply(results_1, function(x) inherits(x, "simpleError"))]
+results_main <- results_main[!sapply(results_main, function(x) inherits(x, "simpleError"))]
 # Export:
-saveRDS(results_1, "/scratch/ab12/abc123/p_values/long_covid_main_fs_1_no_errors.rds")
+saveRDS(results_main, "/scratch/ab12/abc123/stage4/stage3_results_clean.rds")
 
 # Updated Function to calculate the p-value and FDR with parallel processing:
-MR_MtRobin_resample <- function(results_1_path, nsamp=1e4, use_nonconverge=FALSE, output_file_path, num_cpus=1){
-  # Check and load the results_1 dataset from the specified path:
-  if(file.exists(results_1_path)){
-    results_1 <- readRDS(results_1_path)
+resample_pvalues <- function(results_path, nsamp=1e4, use_nonconverge=FALSE, output_file_path, num_cpus=1){
+  # Check and load the results_main dataset from the specified path:
+  if(file.exists(results_path)){
+    results_main <- readRDS(results_path)
   } else {
-    stop("The specified file path for results_1 does not exist.")
+    stop("The specified file path for results_main does not exist.")
   }
   # Initialize a list to store results for each gene:
   pvalues_results <- list()
   # Loop over each gene:
-  for(gene_id in names(results_1)) {
+  for(gene_id in names(results_main)) {
     # Check if necessary components are present and not NULL:
-    if(is.null(results_1[[gene_id]][["lme_res"]]) || is.null(results_1[[gene_id]][["gwas_res"]]) || is.null(results_1[[gene_id]][["LD"]])) {
+    if(is.null(results_main[[gene_id]][["lme_res"]]) || is.null(results_main[[gene_id]][["gwas_res"]]) || is.null(results_main[[gene_id]][["LD"]])) {
       next
     }
     # Create slopes for each information:
-    lme_res <- results_1[[gene_id]][["lme_res"]]
-    gwas_res <- results_1[[gene_id]][["gwas_res"]]
-    LD <- results_1[[gene_id]][["LD"]]
-    # Extract data from MR-MtRobin results:
+    lme_res <- results_main[[gene_id]][["lme_res"]]
+    gwas_res <- results_main[[gene_id]][["gwas_res"]]
+    LD <- results_main[[gene_id]][["LD"]]
+    # Extract data from the model results:
     eqtl_betas <- lme_res@frame$beta_x
     snpID <- lme_res@frame$snpID
     weights <- lme_res@frame$weights
-    tstat_MR_MtRobin <- summary(lme_res)$coefficients[1,3]
+    tstat_fit_model <- summary(lme_res)$coefficients[1,3]
     gwas_se <- gwas_res$gwas_se
     # Bootstrapped null distribution, accounting for LD correlations:
     beta_gwas_nullMat <- mvtnorm::rmvnorm(nsamp, mean=rep(0, length(gwas_se)), sigma=diag(gwas_se) %*% LD %*% diag(gwas_se))
@@ -71,7 +71,7 @@ MR_MtRobin_resample <- function(results_1_path, nsamp=1e4, use_nonconverge=FALSE
     tstat_nulls <- tstat_nulls[!is.na(tstat_nulls)] # Remove NAs
     nsamp_used <- length(tstat_nulls)
     # Calculate the p-value and round it to 3 decimal places:
-    pval <- round(mean(abs(tstat_nulls) >= abs(tstat_MR_MtRobin)), digits = 3)
+    pval <- round(mean(abs(tstat_nulls) >= abs(tstat_fit_model)), digits = 3)
     # Store the results for the current gene in the list:
     pvalues_results[[gene_id]] <- list(pvalue=pval, nsamp_used=nsamp_used)
   }
@@ -96,10 +96,10 @@ MR_MtRobin_resample <- function(results_1_path, nsamp=1e4, use_nonconverge=FALSE
 }
 
 # Call the previous function:
-MR_MtRobin_resample(
-  results_1_path = "/scratch/ab12/abc123/p_values/long_covid_main_fs_1_no_errors.rds",
+resample_pvalues(
+  results_path = "/scratch/ab12/abc123/stage4/stage3_results_clean.rds",
   nsamp = 10000, # Number of bootstrap samples
   use_nonconverge = FALSE, # Whether to use non-converging results, typically FALSE
-  output_file_path = "/scratch/ab12/abc123/p_values/MR_pvalue_FDR_results_fs1.txt",
+  output_file_path = "/scratch/ab12/abc123/stage4/stage4_pvalues_fdr.txt",
   num_cpus = 48 # Number of CPUs
 )

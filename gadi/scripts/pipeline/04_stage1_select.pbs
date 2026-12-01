@@ -1,6 +1,5 @@
 #!/bin/bash
-# Mt Robin stage 1: select instrumental variables (forward selection, GWAS1)
-# Source: 1_Mt_Robin.ipynb, cell 91. Header tidied (see README, "What changed").
+# Stage 1: select the variables each model will use
 
 # Project code that pays for the job:
 #PBS -P ab12
@@ -30,7 +29,7 @@ module load intel-mkl/2021.2.0
 module load singularity
 
 # Run the R script using the Singularity container:
-singularity exec --bind $PBS_O_WORKDIR:/data /scratch/ab12/abc123/Mt_Robin/select_setup.sif Rscript /data/select_function_fs_1.R
+singularity exec --bind $PBS_O_WORKDIR:/data /scratch/ab12/abc123/analysis/stage12_env.sif Rscript /data/stage1_select.R
 
 # Run the R script without any container:
 #R --vanilla < parallelism_test.R > output_test

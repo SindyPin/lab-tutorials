@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: "en-AU" }}">
+  <head>
+    <meta charset="UTF-8">
+{% seo %}
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap" as="style" type="text/css" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#157878">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+  </head>
+  {% assign is_home = false %}{% if page.url == '/' or page.path == 'README.md' %}{% assign is_home = true %}{% endif %}
+  <body{% if is_home %} class="home"{% endif %}>
+    <a id="skip-to-content" href="#content">Skip to the content.</a>
+
+    <header class="page-header" role="banner">
+      <h1 class="project-name">{{ page.title | default: site.title }}</h1>
+      <h2 class="project-tagline">{{ site.description }}</h2>
+    </header>
+
+    <nav class="tabs" aria-label="Tutorials">
+      <div class="tabs-inner">
+        <a class="tab{% if is_home %} active{% endif %}" href="{{ '/' | relative_url }}">All tutorials</a>
+        {% for t in site.data.tutorials %}
+          {% assign turl = '/' | append: t.folder | append: '/' %}
+          <a class="tab{% if page.url contains turl %} active{% endif %}" href="{{ turl | relative_url }}">{{ t.title }}</a>
+        {% endfor %}
+      </div>
+    </nav>
+
+    <main id="content" class="main-content" role="main">
+      {{ content }}
+
+      {% if is_home %}
+      <div class="cards">
+        {% for t in site.data.tutorials %}
+          {% assign turl = '/' | append: t.folder | append: '/' %}
+          <a class="card" href="{{ turl | relative_url }}">
+            <span class="card-title">{{ t.title }}</span>
+            <span class="card-summary">{{ t.summary }}</span>
+            <span class="card-time">{{ t.time }}</span>
+          </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <footer class="site-footer">
+        <span class="site-footer-owner"><a href="{{ site.github.repository_url }}">{{ site.title }}</a> is maintained on GitHub. Found a problem? <a href="{{ site.github.repository_url }}/issues">Open an issue</a>.</span>
+      </footer>
+    </main>
+
+    <script>
+    (function () {
+      var main = document.getElementById('content');
+      if (!main) return;
+
+      // Table of contents from the section headings
+      var heads = main.querySelectorAll('h2[id]');
+      if (heads.length >= 3) {
+        var toc = document.createElement('nav');
+        toc.className = 'toc';
+        toc.setAttribute('aria-label', 'On this page');
+        var html = '<strong>On this page</strong><ol>';
+        heads.forEach(function (h) { html += '<li><a href="#' + h.id + '">' + h.textContent + '</a></li>'; });
+        toc.innerHTML = html + '</ol>';
+        heads[0].parentNode.insertBefore(toc, heads[0]);
+      }
+
+      // Tick boxes that work and are remembered in this browser
+      var boxes = main.querySelectorAll('input[type="checkbox"]');
+      if (!boxes.length) return;
+      var key = 'ticks:' + location.pathname;
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { saved = {}; }
+
+      var bar = document.createElement('div');
+      bar.className = 'progress';
+      bar.innerHTML = '<span class="progress-text"></span><span class="progress-track"><span class="progress-fill"></span></span><button type="button" class="progress-reset">Clear ticks</button>';
+      main.insertBefore(bar, main.firstChild);
+      var text = bar.querySelector('.progress-text');
+      var fill = bar.querySelector('.progress-fill');
+
+      function update() {
+        var done = 0;
+        boxes.forEach(function (b) { if (b.checked) done++; });
+        text.textContent = done + ' of ' + boxes.length + ' steps done';
+        fill.style.width = (boxes.length ? Math.round(100 * done / boxes.length) : 0) + '%';
+      }
+      function store() {
+        var state = {};
+        boxes.forEach(function (b, i) { if (b.checked) state[i] = 1; });
+        try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
+      }
+      boxes.forEach(function (b, i) {
+        b.disabled = false;
+        b.checked = !!saved[i];
+        b.addEventListener('change', function () { store(); update(); });
+      });
+      bar.querySelector('.progress-reset').addEventListener('click', function () {
+        boxes.forEach(function (b) { b.checked = false; });
+        store(); update();
+      });
+      update();
+    })();
+    </script>
+  </body>
+</html>

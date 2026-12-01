@@ -7,19 +7,19 @@ library(utils) # R package installed by default
 library(parallel) # R package installed by default
 
 # Step 1: Open the eQTL file:
-eqtl_covid_exposure <- read.table("/data/eqtl_all_tissues_110.txt",
+exposure_all <- read.table("/data/exposure_all.txt",
                                   header = TRUE,
                                   sep = "",
                                   stringsAsFactors = FALSE)
 
 # Step 2: Open the GWAS input data set:
-gwas_covid_outcome <- read.table("/data/long_covid_gwas_1_subset.txt",
+outcome_all <- read.table("/data/outcome_1.txt",
                                  header = TRUE,
                                  sep = "",
                                  stringsAsFactors = FALSE)
 
 # Step 3: Open the genes input data set:
-all_genes <- read.table("/data/all_genes_110.txt",
+all_genes <- read.table("/data/gene_list.txt",
                         header = TRUE,
                         sep = "",
                         stringsAsFactors = FALSE)
@@ -27,13 +27,13 @@ all_genes <- read.table("/data/all_genes_110.txt",
 # Step 4: Convert the previous list of genes into a vector:
 all_genes_vector <- all_genes$gene_id
 
-# Step 5: Save the paths of the GTEx files:
-gtex_covid_bed <- "/data/WGS_GTEx_long_covid_rsID.bed"
-gtex_covid_bim <- "/data/WGS_GTEx_long_covid_rsID.bim"
-gtex_covid_fam <- "/data/WGS_GTEx_long_covid_rsID.fam"
+# Step 5: Save the paths of the reference panel files:
+ref_bed <- "/data/reference_panel_rsID.bed"
+ref_bim <- "/data/reference_panel_rsID.bim"
+ref_fam <- "/data/reference_panel_rsID.fam"
 
 # Step 6: Create a variable for the path to the directory to save the LD matrix results:
-ld_matrix_dir <- "/data/ld_matrix_fs_1"
+ld_matrix_dir <- "/data/ld_matrix"
 
 # Step 7: Create the directory if it doesn't exist:
 if (!dir.exists(ld_matrix_dir)) {
@@ -130,11 +130,11 @@ result_list <- mclapply(all_genes_vector, function(geneID) {
 
   tryCatch({
     select_IV_fs(geneID = geneID,
-                 eqtl_data = eqtl_covid_exposure,
+                 eqtl_data = exposure_all,
                  nTiss = 49,
-                 bed_file = gtex_covid_bed,
-                 bim_file = gtex_covid_bim,
-                 fam_file = gtex_covid_fam,
+                 bed_file = ref_bed,
+                 bim_file = ref_bim,
+                 fam_file = ref_fam,
                  ld_matrix_path = ld_matrix_path,
                  ld_thresh = 0.5,
                  pval_thresh = 0.001,
@@ -146,4 +146,4 @@ result_list <- mclapply(all_genes_vector, function(geneID) {
 names(result_list) <- all_genes_vector
 
 # Step 12: Save the previous result as a .rds file:
-saveRDS(result_list, file = "/data/long_covid_IVs_fs_1.rds")
+saveRDS(result_list, file = "/data/stage1_selected.rds")

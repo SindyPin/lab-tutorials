@@ -19,10 +19,10 @@ cd "$PBS_O_WORKDIR"
 # Work to be done
 ###############################################################################
 
-# Option A: run an R script inside a Singularity container (what the Mt Robin jobs do).
+# Option A: run an R script inside a Singularity container (what the pipeline jobs do).
 # The submit folder is mounted inside the container as /data, so the R script reads /data/<file>.
 module load singularity
-singularity exec --bind "$PBS_O_WORKDIR":/data /scratch/ab12/abc123/Mt_Robin/main_function.sif Rscript /data/my_script.R
+singularity exec --bind "$PBS_O_WORKDIR":/data /scratch/ab12/abc123/analysis/stage3_env.sif Rscript /data/my_script.R
 
 # Option B: run plain shell commands (what the prepare_data jobs do).
 # awk 'NR>1 {print $1}' input.txt > output.txt

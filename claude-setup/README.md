@@ -1,6 +1,6 @@
 # Claude setup guide for researchers
 
-[Back to all tutorials](../). Last updated December 2026.
+Last updated December 2026. Tick each box as you go: on the tutorials website your ticks are remembered in your browser.
 
 ## Before you start
 
@@ -84,7 +84,7 @@ Connectors let Claude reach your apps and databases. In the desktop app or claud
 
 If your institution uses Microsoft 365 for email and files, search the connector directory for the Microsoft connectors and use those in place of the Google ones.
 
-Check: start a new chat and ask "Search PubMed for Long COVID transcriptomics reviews from 2026". A list of papers means the connectors work.
+Check: start a new chat and ask "Search PubMed for reviews on single cell RNA sequencing from 2026". A list of papers means the connectors work.
 
 ## Step 3: Install the plugins
 

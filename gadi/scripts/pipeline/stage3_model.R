@@ -1,4 +1,4 @@
-# Mt_Robin function:
+# model function:
 
 # Step 1: Load the required libraries:
 library(base) # R package installed by default
@@ -10,15 +10,15 @@ library(stats) # R package installed by default
 library(lme4) # It needs to be installed separately
 library(data.table) # It needs to be installed separately
 
-# Step 2: Main Mt_Robin function:
-MR_MtRobin <- function(MR_MtRobin_input,pval_thresh=0.001){
-  snpID <- MR_MtRobin_input$snpID
-  gwas_betas <- MR_MtRobin_input$gwas_betas
-  gwas_se <- MR_MtRobin_input$gwas_se
-  eqtl_betas <- MR_MtRobin_input$eqtl_betas
-  eqtl_se <- MR_MtRobin_input$eqtl_se
-  eqtl_pvals <- MR_MtRobin_input$eqtl_pvals
-  LD <- MR_MtRobin_input$LD
+# Step 2: Main model function:
+fit_model <- function(model_input,pval_thresh=0.001){
+  snpID <- model_input$snpID
+  gwas_betas <- model_input$gwas_betas
+  gwas_se <- model_input$gwas_se
+  eqtl_betas <- model_input$eqtl_betas
+  eqtl_se <- model_input$eqtl_se
+  eqtl_pvals <- model_input$eqtl_pvals
+  LD <- model_input$LD
 
   if(ncol(eqtl_betas) != ncol(eqtl_se) | ncol(eqtl_betas) != ncol(eqtl_pvals)){
     stop("eQTL betas, SE and p-values do not all have same number of columns")
@@ -68,22 +68,22 @@ MR_MtRobin <- function(MR_MtRobin_input,pval_thresh=0.001){
 }
 
 # Step 3: Read the previous file:
-result_setup <- readRDS("/data/long_covid_setup_fs_1.rds")
+result_setup <- readRDS("/data/stage2_input.rds")
 
-# Step 4: Apply the main Mt_Robin function using parallel processing:
+# Step 4: Apply the main model function using parallel processing:
 no_cores <- 38
 
 cl <- makeCluster(no_cores) # Create a cluster with the number of cores
-clusterExport(cl, "MR_MtRobin") # Export the MR_MtRobin function to all the nodes of the cluster
-result_list_MtRobin <- parLapply(cl, result_setup, function(MR_MtRobin_input) {
+clusterExport(cl, "fit_model") # Export the fit_model function to all the nodes of the cluster
+result_list_model <- parLapply(cl, result_setup, function(model_input) {
   tryCatch({
-    MR_MtRobin(MR_MtRobin_input = MR_MtRobin_input)
+    fit_model(model_input = model_input)
   }, error = function(e) print(e))
 })
 stopCluster(cl) # Stop the cluster once the computation is done
 
 # Step 5: The names of the results will correspond to the gene ids:
-names(result_list_MtRobin) <- names(result_setup)
+names(result_list_model) <- names(result_setup)
 
 # Step 6: Save the previous result as a .rds file:
-saveRDS(result_list_MtRobin, file = "/data/long_covid_main_fs_1.rds")
+saveRDS(result_list_model, file = "/data/stage3_results.rds")

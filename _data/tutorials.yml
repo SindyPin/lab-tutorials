@@ -1,0 +1,11 @@
+# One entry per tutorial. The tabs at the top of every page and the cards on the
+# front page are built from this list. To add a tutorial, add an entry here and
+# create a folder with the same name that holds a README.md.
+- title: Claude setup
+  folder: claude-setup
+  summary: Install the Claude apps, connectors and plugins, then run each common research job once.
+  time: About 45 minutes
+- title: Gadi supercomputer
+  folder: gadi
+  summary: Log in to NCI Gadi, build a software container, write and submit job scripts, and read the usage report. Comes with example scripts.
+  time: About 2 hours
