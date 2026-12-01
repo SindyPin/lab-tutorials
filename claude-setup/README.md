@@ -1,6 +1,6 @@
 # Claude setup guide for researchers
 
-[Back to all tutorials](../) | Last updated December 2026
+[Back to all tutorials](../). Last updated December 2026.
 
 ## Before you start
 
